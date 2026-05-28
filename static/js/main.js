@@ -120,27 +120,55 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // ============================================================
-    // FORMULÁRIO DE CONTATO
-    // ============================================================
-    const formContato = document.getElementById('form-contato');
-    if (formContato) {
-        formContato.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nome = document.getElementById('nome').value;
-            const email = document.getElementById('email').value;
-            const telefone = document.getElementById('telefone').value;
-            const mensagem = document.getElementById('mensagem').value;
+// ============================================================
+// FORMULÁRIO DE CONTATO - WEB3FORMS
+// ============================================================
+const formContato = document.getElementById('form-contato');
 
-            if (!nome || !email || !telefone || !mensagem) {
-                alert('Por favor, preencha todos os campos!');
-                return;
+if (formContato) {
+    formContato.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const telefone = document.getElementById('telefone').value.trim();
+        const mensagem = document.getElementById('mensagem').value.trim();
+
+        if (!nome || !email || !telefone || !mensagem) {
+            alert('Por favor, preencha todos os campos!');
+            return;
+        }
+
+        const botao = formContato.querySelector('.btn-enviar');
+        const textoOriginal = botao.innerHTML;
+
+        botao.disabled = true;
+        botao.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+        const dados = new FormData(formContato);
+
+        try {
+            const resposta = await fetch(formContato.action, {
+                method: 'POST',
+                body: dados
+            });
+
+            const resultado = await resposta.json();
+
+            if (resultado.success) {
+                alert(`Obrigado, ${nome}! Sua mensagem foi enviada com sucesso.\n\nEntraremos em contato em breve.`);
+                formContato.reset();
+            } else {
+                alert('Não foi possível enviar sua mensagem agora. Tente novamente em alguns instantes.');
             }
-
-            alert(`Obrigado, ${nome}! Sua mensagem foi enviada com sucesso.\n\nEntraremos em contato em breve.`);
-            formContato.reset();
-        });
-    }
+        } catch (erro) {
+            alert('Erro ao enviar mensagem. Verifique sua conexão e tente novamente.');
+        } finally {
+            botao.disabled = false;
+            botao.innerHTML = textoOriginal;
+        }
+    });
+}
 
     // ============================================================
     // MÁSCARA PARA TELEFONE

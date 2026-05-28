@@ -661,7 +661,12 @@
             <p class="subtitulo">Quer conhecer nossos serviços ou agendar uma visita?</p>
             <p class="contato-texto">Nossa equipe está pronta para tirar suas dúvidas, ouvir suas prioridades e apresentar o melhor plano de cuidado para você e sua família. Fale conosco por telefone, WhatsApp ou preencha o formulário abaixo — teremos o maior prazer em ajudar.</p>
 
-            <form class="form-contato" id="form-contato">
+            <form class="form-contato" id="form-contato" action="https://api.web3forms.com/submit" method="POST">
+
+                <input type="hidden" name="access_key" value="85e112f1-5260-4567-acdc-fb0b224a05a3">
+                <input type="hidden" name="subject" value="Novo contato pelo site Longevitá">
+                <input type="hidden" name="from_name" value="Site Longevitá">
+                <input type="checkbox" name="botcheck" style="display: none;">
                 <div class="campo">
                     <label for="nome"><i class="fas fa-user"></i> Nome Completo</label>
                     <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
