@@ -121,6 +121,36 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
 // ============================================================
+// MODAL DE CONFIRMAÇÃO
+// ============================================================
+const modalFeedback = document.getElementById('modal-feedback');
+const modalFeedbackFechar = document.getElementById('modal-feedback-fechar');
+
+function abrirModalFeedback() {
+    if (modalFeedback) {
+        modalFeedback.classList.add('active');
+    }
+}
+
+function fecharModalFeedback() {
+    if (modalFeedback) {
+        modalFeedback.classList.remove('active');
+    }
+}
+
+if (modalFeedbackFechar) {
+    modalFeedbackFechar.addEventListener('click', fecharModalFeedback);
+}
+
+if (modalFeedback) {
+    modalFeedback.addEventListener('click', function(e) {
+        if (e.target === modalFeedback) {
+            fecharModalFeedback();
+        }
+    });
+}
+
+// ============================================================
 // FORMULÁRIO DE CONTATO - WEB3FORMS
 // ============================================================
 const formContato = document.getElementById('form-contato');
@@ -136,6 +166,13 @@ if (formContato) {
 
         if (!nome || !email || !telefone || !mensagem) {
             alert('Por favor, preencha todos os campos!');
+            return;
+        }
+
+        const telefoneNumeros = telefone.replace(/\D/g, '');
+
+        if (telefoneNumeros.length < 10 || telefoneNumeros.length > 11) {
+            alert('Por favor, informe um telefone válido com DDD.');
             return;
         }
 
@@ -156,8 +193,8 @@ if (formContato) {
             const resultado = await resposta.json();
 
             if (resultado.success) {
-                alert(`Obrigado, ${nome}! Sua mensagem foi enviada com sucesso.\n\nEntraremos em contato em breve.`);
                 formContato.reset();
+                abrirModalFeedback();
             } else {
                 alert('Não foi possível enviar sua mensagem agora. Tente novamente em alguns instantes.');
             }
@@ -170,21 +207,26 @@ if (formContato) {
     });
 }
 
-    // ============================================================
-    // MÁSCARA PARA TELEFONE
-    // ============================================================
-    const telefoneInput = document.getElementById('telefone');
-    if (telefoneInput) {
-        telefoneInput.addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-            if (value.length <= 10) {
-                value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
-            } else {
-                value = value.replace(/^(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
-            }
-            e.target.value = value;
-        });
-    }
+// ============================================================
+// MÁSCARA PARA TELEFONE COM LIMITE REAL
+// ============================================================
+const telefoneInput = document.getElementById('telefone');
+
+if (telefoneInput) {
+    telefoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+
+        value = value.substring(0, 11);
+
+        if (value.length <= 10) {
+            value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+        } else {
+            value = value.replace(/^(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+        }
+
+        e.target.value = value;
+    });
+}
 
     // ============================================================
     // CONTROLES VÍDEO LOCAL (PLAY/PAUSE + MUTE)
