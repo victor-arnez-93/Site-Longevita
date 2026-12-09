@@ -20,6 +20,7 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="static/css/main.css">
+    <link rel="stylesheet" href="static/css/natal.css">
 
     <!-- SEO - domínio principal -->
 <link rel="canonical" href="https://longevitatui.com.br/">
@@ -41,7 +42,7 @@
     <header class="header">
         <div class="header-container">
             <div class="logo-area">
-                <img src="static/imagens/logo2.png" alt="Logo Longevitá" class="logo">
+                <img src="static/imagens/logo2.png" data-natal-src="static/imagens/logo2_alt.png" alt="Logo Longevitá" class="logo">
             </div>
 
             <nav class="menu">
@@ -93,7 +94,7 @@
 
             <div class="quem-somos-content">
             <div class="quem-somos-content">
-                <img src="static/imagens/logo2.png" alt="Logo Longevitá" class="logo-grande">
+                <img src="static/imagens/logo2.png" data-natal-src="static/imagens/logo2_alt.png" alt="Logo Longevitá" class="logo-grande">
 
                 <p>O Longevitá é um espaço dedicado ao cuidado integral da pessoa idosa, criado para acolher com respeito, segurança e afeto cada etapa do envelhecimento. Atuamos em duas frentes complementares: o <strong>Longevitá Residencial Sênior</strong> e o <strong>Longevitá Centro Dia 60+</strong>, oferecendo soluções que se adaptam às diferentes necessidades dos idosos e de suas famílias.</p>
 
@@ -763,8 +764,23 @@
         </button>
     </div>
 
+    <dialog class="natal-modal" aria-labelledby="natal-titulo" aria-describedby="natal-mensagem">
+        <form method="dialog" class="natal-modal-conteudo">
+            <button class="natal-modal-fechar" aria-label="Fechar mensagem de fim de ano">×</button>
+            <img class="natal-modal-logo" data-src="static/imagens/logo2_alt.png" width="791" height="506" alt="Longevitá">
+            <h2 id="natal-titulo">Boas festas!</h2>
+            <p class="natal-modal-mensagem" id="natal-mensagem">
+                Agradecemos a confiança neste ano. Desejamos aos nossos residentes e às suas
+                famílias um Natal cheio de afeto e um novo ano com saúde e bons encontros.
+            </p>
+            <p class="natal-modal-assinatura">Equipe Longevitá Tatuí</p>
+            <button class="natal-modal-continuar" autofocus>Continuar no site</button>
+        </form>
+    </dialog>
+
     <!-- JavaScript -->
     <script src="static/js/main.js"></script>
+    <script src="static/js/natal.js" defer></script>
 
 </body>
 </html>
