@@ -465,34 +465,28 @@ p, li, input, textarea, button {
 }
 
 .valores-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     list-style: none;
     margin-top: 8px;
     width: 100%;
-    padding: 0 10px;
-}
-
-.valores-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 20px;
-    width: 100%;
-}
-
-.valores-grid li:last-child {
-    grid-column: 1 / -1;
-    text-align: center;
+    padding: 0 12px;
 }
 
 .valores-lista li {
-    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     color: #444;
     font-size: 1rem;
+    line-height: 1.5;
     text-align: left;
 }
 
 .valores-lista i {
     color: var(--verde);
-    margin-right: 10px;
+    flex: 0 0 auto;
 }
 
 /* ============================================================
@@ -1436,6 +1430,64 @@ p, li, input, textarea, button {
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================================
+   SERVIÇOS — FOTOGRAFIAS DE FUNDO DAS UNIDADES
+============================================================ */
+
+.servico-card.servico-gold {
+    --foto-servico: url("../imagens/fcd1.jpeg");
+}
+
+.servico-card.servico-premium {
+    --foto-servico: url("../imagens/fcd2.jpeg");
+}
+
+.servico-card.servico-gold,
+.servico-card.servico-premium {
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.78),
+            rgba(255, 255, 255, 0.88)
+        ),
+        var(--foto-servico);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #fff;
+}
+
+.servico-card h3 {
+    margin-bottom: 8px;
+}
+
+.servico-unidade {
+    display: block;
+    color: var(--marrom);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.servico-card p {
+    color: #383838;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 768px) {
+    .servico-card.servico-gold,
+    .servico-card.servico-premium {
+        background-position: center;
+    }
+
+    .servico-unidade {
+        font-size: 0.85rem;
+        margin-bottom: 22px;
     }
 }
 
